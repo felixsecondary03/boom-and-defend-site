@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.boomdefend.game",
+      "sha256_cert_fingerprints": [
+        "91:5B:41:86:3F:C5:12:66:EA:2D:E4:8F:64:94:DE:30:D0:A3:04:F1:09:6F:F4:93:5C:41:42:88:5B:A5:FD:CD"
+      ]
+    }
+  }
+]
