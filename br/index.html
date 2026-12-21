@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baron Bolt's Towers – Baixe grátis no Google Play</title>
+<meta name="description" content="Derrube torres com 23 armas malucas. Física real, sem anúncios. Grátis no Google Play.">
+<meta property="og:title" content="Baron Bolt's Towers">
+<meta property="og:description" content="Derrube torres com 23 armas malucas. Física real, sem anúncios.">
+<meta property="og:image" content="https://boomanddefend.com/img/og.jpg">
+<link rel="icon" href="../img/favicon.png">
+<style>
+@font-face { font-family: 'Baloo 2'; src: url(../fonts/baloo-2-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+:root { --bg: #5fb6f2; --ink: #2b2e42; --card: #fff8e8; --btn: #e0533d; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--ink); font: 17px/1.45 system-ui, sans-serif; padding: 16px; }
+main { max-width: 420px; width: 100%; background: var(--card); border: 3px solid var(--ink);
+  border-radius: 22px; padding: 26px 20px; text-align: center; }
+img.icon { width: 112px; height: 112px; border-radius: 24px; border: 3px solid var(--ink); }
+h1 { font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; margin: 14px 0 6px; }
+p { margin: 0 0 20px; }
+a.btn { display: block; background: var(--btn); color: #fff; text-decoration: none; font-weight: 700;
+  font-size: 20px; padding: 16px; border-radius: 14px; border: 3px solid var(--ink); }
+small { display: block; margin-top: 12px; opacity: .75; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../store/play-icon-512.png" alt="Baron Bolt's Towers">
+  <h1>Baron Bolt's Towers</h1>
+  <p>Derrube torres com 23 armas malucas. Física real, sem anúncios!</p>
+  <a class="btn" id="go" href="https://play.google.com/store/apps/details?id=com.boomdefend.game&amp;referrer=utm_source%3Dmeta%26utm_medium%3Dpaid%26utm_campaign%3Dbr_test">Baixar grátis no Google Play</a>
+  <small>Grátis · sem anúncios · sem compras no app</small>
+</main>
+<script>
+  // Android visitors go straight on to the Play Store; others see the button.
+  if (/Android/i.test(navigator.userAgent)) location.replace(document.getElementById('go').href);
+</script>
+</body>
+</html>
