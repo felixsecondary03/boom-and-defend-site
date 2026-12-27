@@ -52,9 +52,10 @@ nav.links a { text-decoration: none; color: var(--ink); background: var(--cream)
 .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 26px; }
 .pill { background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 2px 14px; font-weight: 800; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
 .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
-.shots img { flex: 0 0 auto; width: min(240px, 62vw); aspect-ratio: 9 / 16; border-radius: 22px; border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink); scroll-snap-align: center; background: #2b2e42; }
+.shots img { flex: 0 0 auto; width: min(240px, 62vw); height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink); scroll-snap-align: center; background: #2b2e42; }
 h2.sticker { font-size: clamp(34px, 8vw, 50px); text-align: center; margin: 34px 0 16px; color: var(--gold); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .card { background: var(--cream); border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 7px 0 var(--ink); padding: 16px 18px; }
 .card h3 { margin: 0 0 4px; font-size: 22px; line-height: 1.15; }
 .card p { margin: 0; font-size: 16px; }
@@ -117,12 +118,12 @@ footer.bottom a { color: #fff; }
 </svg></div>
   <p class="tagline">Topple toy towers on floating islands with 23 wild weapons.</p>
   <div class="stores">
-    <a class="store" href="https://play.google.com/store/apps/details?id=com.boomdefend.game">Google Play<small>Free · no ads</small></a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.boomdefend.game">Google Play<small>“Baron Bolt's Towers” · free</small></a>
     <a class="store" href="https://apps.apple.com/app/id6835846940">App Store<small>Free · no ads</small></a>
     <a class="store" href="play/">Play in browser<small>Free, right here</small></a>
   </div>
   <div class="pills"><span class="pill">Free</span><span class="pill">No ads</span><span class="pill">No data collected</span><span class="pill">Plays offline</span></div>
-  <div class="shots"><img src="img/shot-1.webp" width="540" height="960" alt="Boom & Defend screenshot 1" loading="lazy"><img src="img/shot-2.webp" width="540" height="960" alt="Boom & Defend screenshot 2" loading="lazy"><img src="img/shot-3.webp" width="540" height="960" alt="Boom & Defend screenshot 3" loading="lazy"><img src="img/shot-4.webp" width="540" height="960" alt="Boom & Defend screenshot 4" loading="lazy"><img src="img/shot-5.webp" width="540" height="960" alt="Boom & Defend screenshot 5" loading="lazy"><img src="img/shot-6.webp" width="540" height="960" alt="Boom & Defend screenshot 6" loading="lazy"></div>
+  <div class="shots"><img src="img/shot-1.webp" width="540" height="960" alt="A rocket brings down a block tower" loading="lazy"><img src="img/shot-2.webp" width="540" height="960" alt="A castle with one tower in rubble" loading="lazy"><img src="img/shot-3.webp" width="540" height="960" alt="A windmill loses its sails to the wrecking ball" loading="lazy"><img src="img/shot-4.webp" width="540" height="960" alt="The arsenal with 23 weapons" loading="lazy"><img src="img/shot-5.webp" width="540" height="960" alt="Aiming a rocket at a tower" loading="lazy"><img src="img/shot-6.webp" width="540" height="960" alt="The Endless page: pick your maps or start Zen mode" loading="lazy"></div>
 
   <h2 class="sticker">23 WILD WEAPONS</h2>
   <div class="card">
@@ -205,11 +206,12 @@ footer.bottom a { color: #fff; }
   <h2 class="sticker">WHAT'S INSIDE</h2>
   <div class="grid">
     <div class="card"><h3>Real physics</h3><p>Every block is real: knock out the right support and watch the whole tower come crashing down.</p></div>
+    <div class="card"><h3>Ruins & Zen mode</h3><p>Castles, windmills and factories with real walls that crumble stone by stone. Pick your maps and weapons, and nothing shoots back. New on Android, coming soon to iPhone.</p></div>
     <div class="card"><h3>Castles & shields</h3><p>Storm fortresses with corner towers and a keep. Some hide under a shield dome: take out the reactors first.</p></div>
     <div class="card"><h3>Daily challenge</h3><p>The same towers and the same weapons in the same order for everyone. Plan your shots and share your result.</p></div>
     <div class="card"><h3>Endless</h3><p>Fly from island to island as far as you can. Every island is a checkpoint.</p></div>
     <div class="card"><h3>Share the boom</h3><p>Your best collapse becomes a short video, made on your phone, ready to share.</p></div>
-    <div class="card"><h3>Five languages</h3><p>English, Español, Português, Deutsch and Français.</p></div>
+    <div class="card"><h3>Ten languages</h3><p>English, Español, Português, Deutsch, Français, Italiano, Türkçe, Polski, 日本語 and 한국어.</p></div>
   </div>
 
   <h2 class="sticker">THE VILLAIN</h2>
