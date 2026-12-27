@@ -25,8 +25,8 @@ a.btn { display: block; background: var(--btn); color: #fff; text-decoration: no
 a.btn + a.btn { margin-top: 12px; }
 a.btn span { display: block; font-size: 14px; font-weight: 600; }
 small { display: block; margin-top: 12px; opacity: .75; }
-.ios #play, .ios-only { display: none; }
-.ios .ios-only { display: block; }
+/* Seen only if the phone does not open the App Store by itself. */
+.ios #play { display: none; }
 .ios #apple { margin-top: 0; }
 </style>
 </head>
@@ -37,8 +37,6 @@ small { display: block; margin-top: 12px; opacity: .75; }
   <p>Topple towers with 23 wild weapons. Real physics, no ads!</p>
   <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.boomdefend.game&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dpaid%26utm_campaign%3Dboost">Google Play<span>as “Baron Bolt's Towers”</span></a>
   <a class="btn" id="apple" href="https://apps.apple.com/app/id6835846940">App Store<span>as “Boom &amp; Defend”</span></a>
-  <!-- Remove this line once 1.4.0 is in the App Store. -->
-  <small class="ios-only">The new Ruins islands are coming to iPhone soon.</small>
   <small>Free · no ads · no in-app purchases</small>
 </main>
 <script>
@@ -46,9 +44,12 @@ small { display: block; margin-top: 12px; opacity: .75; }
   const play = document.getElementById('play');
   const post = new URLSearchParams(location.search).get('r') ?? '';
   if (/^[a-z0-9]{1,20}$/.test(post)) play.href += encodeURIComponent('&utm_content=' + post);
-  // Android visitors go straight on to the Play Store; iPhones see the App Store button, others both.
+  // Phones go straight on to their store; computers see both buttons.
   if (/Android/i.test(navigator.userAgent)) location.replace(play.href);
-  else if (/iPhone|iPod/i.test(navigator.userAgent)) document.body.classList.add('ios');
+  else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    document.body.classList.add('ios');
+    location.replace(document.getElementById('apple').href);
+  }
 </script>
 </body>
 </html>
