@@ -41,9 +41,11 @@ small { display: block; margin-top: 12px; opacity: .75; }
 </main>
 <script>
   // Link in promoted posts: /go/?r=versus. The name only tells the Play Console which post it was.
+  // /go/?r=bio is the link in the Instagram profile: it counts on its own, not as an ad.
   const play = document.getElementById('play');
   const post = new URLSearchParams(location.search).get('r') ?? '';
-  if (/^[a-z0-9]{1,20}$/.test(post)) play.href += encodeURIComponent('&utm_content=' + post);
+  if (post === 'bio') play.href = play.href.replace('medium%3Dpaid', 'medium%3Dbio').replace('campaign%3Dboost', 'campaign%3Dbio');
+  else if (/^[a-z0-9]{1,20}$/.test(post)) play.href += encodeURIComponent('&utm_content=' + post);
   // Phones go straight on to their store; computers see both buttons.
   if (/Android/i.test(navigator.userAgent)) location.replace(play.href);
   else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
