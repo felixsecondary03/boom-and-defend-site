@@ -15,10 +15,10 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='30' cy='36' r='22' fill='%232f3346'/%3E%3Cpath d='M44 18l8-8' stroke='%23ffd23f' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-DZrpqNLS.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-BW4P9nh9.js">
+    <script type="module" crossorigin src="./assets/index-9MVlewMe.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BDXq9vJz.js">
     <link rel="modulepreload" crossorigin href="./assets/physics-BYRaGqVF.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-D2qh5MQK.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-jMwv4wgl.css">
   </head>
   <body>
     <div id="app">
@@ -132,6 +132,26 @@
           </div>
           <div class="shop-grid" id="shop-grid"></div>
           <div class="shop-detail" id="shop-detail"></div>
+        </div>
+      </section>
+
+      <section id="screen-pals" class="screen hidden">
+        <div class="panel pals-panel">
+          <h2>FLY WITH A FRIEND</h2>
+          <p class="pals-text" id="pals-text"></p>
+          <div class="pals-own">
+            <div class="pals-ship" id="pals-ship"></div>
+            <div><small>YOUR CODE</small><b id="pals-code" data-no-i18n></b><span>Your friend sees this ship</span><em id="pals-salvo"></em></div>
+          </div>
+          <button class="big-btn" data-action="pal-send">SEND MY CODE</button>
+          <label class="pals-label" for="pals-input">FRIEND'S CODE</label>
+          <div class="pals-row">
+            <input id="pals-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="400" placeholder="XXXX-XXXX" enterkeyhint="done" />
+            <button class="mid-btn" data-action="pal-add">ADD</button>
+          </div>
+          <p class="pals-note" id="pals-note" role="status"></p>
+          <div class="pals-list" id="pals-list"></div>
+          <button class="link-btn" data-action="pal-back">BACK</button>
         </div>
       </section>
 
