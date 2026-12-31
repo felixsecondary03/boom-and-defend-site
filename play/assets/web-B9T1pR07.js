@@ -1,1 +1,0 @@
-import{W as e}from"./index-9MVlewMe.js";import"./three-BDXq9vJz.js";import"./physics-BYRaGqVF.js";class o extends e{async requestReview(){throw this.unimplemented("Not implemented on web.")}}export{o as InAppReviewWeb};
