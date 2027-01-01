@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boom & Defend (Baron Bolt's Towers) – Privacy Policy / Datenschutzerklärung</title>
-<meta name="description" content="Privacy policy for Boom & Defend, published on Google Play as Baron Bolt's Towers by SplittingOrbs Productions.">
+<title>Baron Bolt's Towers – Privacy Policy / Datenschutzerklärung</title>
+<meta name="description" content="Baron Bolt's Towers: privacy policy and legal notice.">
 <meta name="theme-color" content="#5fb6f2">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<meta property="og:title" content="Boom & Defend – Privacy Policy / Datenschutzerklärung">
-<meta property="og:description" content="Boom & Defend: privacy policy and legal notice.">
-<meta property="og:image" content="https://boomanddefend.com/img/og.jpg">
+<meta property="og:title" content="Baron Bolt's Towers – Privacy Policy / Datenschutzerklärung">
+<meta property="og:description" content="Baron Bolt's Towers: privacy policy and legal notice.">
+<meta property="og:image" content="https://baronbolt.com/img/og.jpg">
 <meta property="og:type" content="website">
 <style>
 @font-face { font-family: 'Baloo 2'; src: url(fonts/baloo-2-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
@@ -37,10 +37,52 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 nav.links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 nav.links a { text-decoration: none; color: var(--ink); background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 2px 12px; box-shadow: 0 3px 0 var(--ink); font-size: 15px; }
 .sticker { font-weight: 800; color: #fff; -webkit-text-stroke: 0.16em var(--ink); paint-order: stroke fill; text-shadow: 0 0.09em 0 var(--ink); line-height: .9; margin: 0; }
-.logo { text-align: center; margin: 18px 0 6px; }
-.logo .l1 { display: block; font-size: clamp(64px, 17vw, 132px); color: var(--orange); transform: rotate(-4deg); }
-.logo .amp { display: block; font-size: clamp(30px, 8vw, 58px); color: var(--gold); margin: 4px 0; }
-.logo .l2 { display: block; font-size: clamp(56px, 15vw, 116px); color: var(--blue); transform: rotate(3deg); }
+/* The logo (markup in brand.ts); drawLogo() there draws the same on share cards and replays. */
+.logo {
+  --k: 1;
+  margin: 0;
+  padding-top: calc(13px * var(--k));
+  line-height: 0.9;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.logo .l1 {
+  font-size: calc(45px * var(--k));
+  color: var(--gold);
+  white-space: nowrap;
+  transform: rotate(-2deg);
+  -webkit-text-stroke: calc(4px * var(--k)) var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 calc(5px * var(--k)) 0 var(--ink);
+}
+.logo .logo-o {
+  width: 0.74em;
+  height: 0.74em;
+  margin: 0 0.02em;
+  vertical-align: -0.075em;
+  filter: drop-shadow(0 0.1em 0 var(--ink));
+}
+.logo .l2 {
+  margin-top: calc(9px * var(--k));
+  padding: 0.13em 0.48em 0 0.62em;
+  font-size: calc(43px * var(--k));
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: #fff8e8;
+  background: #d63c3c;
+  border: calc(4px * var(--k)) solid var(--ink);
+  border-radius: calc(10px * var(--k));
+  box-shadow: 0 calc(5px * var(--k)) 0 var(--ink);
+  transform: rotate(1.5deg);
+}
+
+.logo { --k: 1.06; margin: 18px 0 14px; }
+@media (max-width: 345px) { .logo { --k: 0.94; } }
+@media (min-width: 480px) { .logo { --k: 1.5; } }
+@media (min-width: 760px) { .logo { --k: 1.8; } }
+.former { text-align: center; margin: 0; font-size: 16px; }
 .tagline { text-align: center; font-size: clamp(20px, 5vw, 28px); color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; font-weight: 800; margin: 14px auto 0; max-width: 640px; line-height: 1.25; }
 .ship { width: min(420px, 86vw); margin: 4px auto -6px; display: block; filter: drop-shadow(0 10px 0 rgba(43,46,66,.25)); animation: bob 3s ease-in-out infinite; }
 @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
@@ -52,9 +94,10 @@ nav.links a { text-decoration: none; color: var(--ink); background: var(--cream)
 .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 26px; }
 .pill { background: var(--cream); border: 3px solid var(--ink); border-radius: 999px; padding: 2px 14px; font-weight: 800; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
 .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
-.shots img { flex: 0 0 auto; width: min(240px, 62vw); aspect-ratio: 9 / 16; border-radius: 22px; border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink); scroll-snap-align: center; background: #2b2e42; }
+.shots img { flex: 0 0 auto; width: min(240px, 62vw); height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink); scroll-snap-align: center; background: #2b2e42; }
 h2.sticker { font-size: clamp(34px, 8vw, 50px); text-align: center; margin: 34px 0 16px; color: var(--gold); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .card { background: var(--cream); border: 4px solid var(--ink); border-radius: 24px; box-shadow: 0 7px 0 var(--ink); padding: 16px 18px; }
 .card h3 { margin: 0 0 4px; font-size: 22px; line-height: 1.15; }
 .card p { margin: 0; font-size: 16px; }
@@ -67,9 +110,10 @@ h2.sticker { font-size: clamp(34px, 8vw, 50px); text-align: center; margin: 34px
 @media (max-width: 520px) { .baron { grid-template-columns: 1fr; text-align: center; } .baron svg { margin: 0 auto; } }
 main.legal .card { padding: 22px 22px 26px; }
 main.legal h1 { font-size: 34px; margin: 0 0 4px; line-height: 1.1; }
-main.legal h2 { font-size: 28px; margin: 40px 0 8px; }
+main.legal h2 { font-size: min(28px, 7.6vw); margin: 40px 0 8px; }
 main.legal h4 { font-size: 20px; margin: 24px 0 4px; }
-main.legal p, main.legal li { font-weight: 600; }
+main.legal p, main.legal li { font-weight: 600; overflow-wrap: anywhere; }
+main.legal pre { font-size: 12px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
 .legal-updated { opacity: .7; font-size: 14px; margin-top: 28px; }
 footer.bottom { text-align: center; color: #fff; padding: 34px 0 40px; font-size: 15px; text-shadow: 0 1px 0 rgba(43,46,66,.6); }
 footer.bottom a { color: #fff; }
@@ -78,83 +122,94 @@ footer.bottom a { color: #fff; }
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="index.html"><img src="img/icon-192.png" alt=""><b>Boom &amp; Defend</b></a>
+  <a class="brand" href="index.html"><img src="img/icon-192.png" alt=""><b>Baron Bolt's Towers</b></a>
   <nav class="links"><a href="privacy-policy.html">Privacy</a><a href="impressum.html">Impressum</a></nav>
 </header>
 <main class="legal"><div class="card">
-<h1>Privacy Policy</h1><p>This privacy policy applies to the game <b>Boom &amp; Defend</b>, published on Google Play as <b>Baron Bolt's Towers</b> by the developer <b>SplittingOrbs Productions</b> (app ID <code>com.boomdefend.game</code>), on the App Store as Boom &amp; Defend, and as the browser version on boomanddefend.com/play. · <a href="#de">Deutsch</a></p>
+<h1>Privacy Policy</h1><p>This privacy policy applies to the game <b>Baron Bolt's Towers</b> by <b>SplittingOrbs Productions</b> (app ID <code>com.boomdefend.game</code>) on Google Play, on the App Store and in the browser, and to our web site. · <a href="#de">Deutsch</a></p>
 
-<p><b>Boom &amp; Defend / Baron Bolt's Towers</b> does not collect, store on a server or share any personal data.</p>
+<p>The game <b>Baron Bolt's Towers</b> (called “Boom &amp; Defend” up to version 1.7) by the developer <b>SplittingOrbs Productions</b> does not collect, store on a server or share any personal data. Data only comes up around the game: when you write to us, rate the game, or visit our web site or our social media pages.</p>
 <h4>Who is responsible</h4>
-<p>Felix Werner, developer name on Google Play: SplittingOrbs Productions<br>c/o COCENTER, Koppoldstr. 1<br>86551 Aichach<br>Germany<br>E-mail: <a href="mailto:hello@boomanddefend.com">hello@boomanddefend.com</a></p>
+<p>Felix Werner<br>c/o COCENTER, Koppoldstr. 1<br>86551 Aichach<br>Germany<br>E-mail: <a href="mailto:hello@boomanddefend.com">hello@boomanddefend.com</a><br>Phone: <a href="tel:+4915679760786">+49 156 79760786</a></p>
 <h4>What the game stores</h4>
 <p>Your progress (stars, coins, unlocked weapons, trophies, best scores and settings) is saved only on your device, in the app's local storage. It never leaves your phone and is not sent to us or anyone else. Your phone's own backup (Android backup with your Google account, or iCloud / computer backup on iPhone) may include it, so it can come back on a new phone; that is handled by Google or Apple under your account settings.</p>
 <h4>Replay videos</h4>
 <p>While you play, the game notes on your device where the blocks, shots and effects of the game are (only the game, no camera, no microphone, nothing about you), so it can make a short video of your best collapse when you ask for one. These notes stay in the app's memory on your phone and are discarded when you leave the level; the video is made on your phone and kept in its temporary storage. It is only passed on if you tap SHARE REPLAY yourself and choose an app in your phone's share menu; what that app does with it is up to that app. We never receive it.</p>
-<p>Shared results and replays from the daily, the weekly towers or a campaign level include a challenge link to boomanddefend.com/play. The link contains only which island it is and your score: no name, no ID, nothing about you or your device. A friend who opens it plays that island in the browser version of the game, which stores its progress only in that browser.</p>
+<p>Shared results and replays from the daily, the weekly towers or a campaign level include a challenge link to the browser version of the game on our web site. The link contains only which island it is and your score: no name, no ID, nothing about you or your device. A friend who opens it plays that island in the browser version of the game, which stores its progress only in that browser.</p>
 <h4>Friend codes</h4>
 <p>Your friend code is a random number made on your phone when you first open the friend codes. It says nothing about you or your device; the look of your ship is worked out from it. The game never sends it anywhere: it only leaves your phone if you send it to someone yourself. Codes you enter are kept only on your device. Reset progress deletes them.</p>
 <h4>What the game does not do</h4>
 <ul>
 <li>No accounts, sign-in or personal information.</li>
 <li>No advertising, analytics, tracking or third-party SDKs that collect data.</li>
-<li>No network requests of its own: the game runs fully offline. The one exception is optional (iPhone): Game Center, below.</li>
+<li>No network requests: the game runs fully offline.</li>
 <li>No access to your location, contacts, camera, microphone or files.</li>
 <li>No in-app purchases.</li>
 <li>No notifications, unless you turn on the daily reminder: it is scheduled on your phone (no server, no push service) and switched off again in Settings.</li>
 </ul>
-<h4>Game Center leaderboards (iPhone, optional)</h4>
-<p>If you are signed in to Game Center on your iPhone, the game sends your scores (Endless best, daily score, campaign stars) to Apple's Game Center so they appear on its leaderboards with your Game Center name. This is provided by Apple under its own privacy policy (apple.com/legal/privacy) and your Game Center settings; we only see the public leaderboards, like everyone else. Not signed in to Game Center: nothing is sent.</p>
 <h4>Google Play and the App Store</h4>
 <p>When you download the game, Google (Play Store, policies.google.com/privacy) or Apple (App Store, apple.com/legal/privacy) processes data as the operator of the store under its own privacy policy. We receive only anonymous, aggregated statistics from them (for example install counts and, if you agreed to share them, crash reports).</p>
-<h4>This web page</h4><p>When you open this page, the hosting provider (GitHub Pages) processes technical access data (such as your IP address and the time of access) to deliver the page and keep it secure. We do not use cookies or analytics on this page, and it loads nothing from other sites.</p><h4>Children</h4>
+<p>Now and then the game asks the store to show its own rating window. The game does not learn what you do there. If you rate or review the game, we see what everyone sees in the store: your rating, your text and the name you use there. We read it and may answer, to improve the game (legitimate interest, Art. 6(1)(f) GDPR).</p>
+<h4>When you contact us</h4>
+<p>If you write or call, we use your address or number and what you tell us only to answer you (legitimate interest, Art. 6(1)(f) GDPR). Your message passes through our e-mail or phone provider. We delete it when the matter is settled, unless the law requires us to keep it.</p>
+<h4>Instagram and YouTube</h4>
+<p>We run the Instagram profile @splittingorbs and the YouTube channel SplittingOrbs to show the game and talk with players (legitimate interest, Art. 6(1)(f) GDPR). If you follow, like, comment or write to us there, we see that with your profile name. We also get summary statistics that name nobody. The platforms process your data for their own purposes as well: Meta Platforms Ireland Ltd. (privacycenter.instagram.com/policy) and Google Ireland Ltd. (policies.google.com/privacy). For the statistics on our Instagram profile, Meta and we are jointly responsible; you can use your rights with Meta or with us. We advertise the game on Instagram, but give Meta no data about players or visitors: the game and our web site contain nothing from Meta.</p>
+<h4>Our web site</h4>
+<p>Our web site (baronbolt.com and boomanddefend.com) is hosted by GitHub Pages, a service of GitHub, Inc. in the USA. When you open a page, GitHub processes technical access data such as your IP address, the time and the page, to deliver the page and keep it secure, and stores the IP address for security purposes. We cannot see these records, and GitHub decides how long they are kept. The legal basis is our legitimate interest in a working and secure web site (Art. 6(1)(f) GDPR). Data can reach the USA this way; according to its privacy statement (docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), GitHub takes part in the EU-U.S. Data Privacy Framework and uses the EU's standard contractual clauses.</p>
+<p>We use no cookies, no analytics and no advertising trackers, and our pages load nothing from other sites. The browser version of the game keeps your progress in your browser's local storage, because it could not remember it otherwise (§ 25(2) no. 2 TDDDG); clear the site's data in your browser to delete it. Our links to Google Play say which post or page they belong to, so that we can count how many people came from it. They say nothing about you.</p><h4>Children</h4>
 <p>The game collects no data from anyone, including children.</p>
 <h4>Your rights</h4>
 <p>Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and objection, and the right to lodge a complaint with a data protection supervisory authority. Since the game processes no personal data, we usually hold nothing about you; you can contact us at any time with questions.</p>
+<p><b>Right to object: where we rely on a legitimate interest, you can object at any time for reasons arising from your particular situation. An e-mail is enough.</b></p>
 <h4>Deleting your data</h4>
 <p>Use Settings → Reset progress in the game, clear the app's storage in Android settings, or uninstall the app (on iPhone: delete the app).</p>
 <h4>Changes</h4>
 <p>If this policy changes, the new version will be published with an app update and on this page.</p>
-<p class="legal-updated">Last updated: 30 December 2026</p>
+<p class="legal-updated">Last updated: 1 January 2027</p>
 
 <h2 id="de">Datenschutzerklärung</h2>
-<p>Diese Datenschutzerklärung gilt für das Spiel <b>Boom &amp; Defend</b>, bei Google Play veröffentlicht als <b>Baron Bolt's Towers</b> vom Entwickler <b>SplittingOrbs Productions</b> (App-ID <code>com.boomdefend.game</code>), im App Store als Boom &amp; Defend und als Browser-Version auf boomanddefend.com/play.</p>
 
-<p><b>Boom &amp; Defend / Baron Bolt's Towers</b> erhebt keine personenbezogenen Daten, speichert keine auf einem Server und gibt keine weiter.</p>
+<p>Das Spiel <b>Baron Bolt's Towers</b> (bis Version 1.7 „Boom &amp; Defend“) des Entwicklers <b>SplittingOrbs Productions</b> erhebt keine personenbezogenen Daten, speichert keine auf einem Server und gibt keine weiter. Daten fallen nur rund um das Spiel an: wenn du uns schreibst, das Spiel bewertest oder unsere Website oder unsere Profile in sozialen Netzwerken besuchst.</p>
 <h4>Verantwortlicher</h4>
-<p>Felix Werner, Entwicklername bei Google Play: SplittingOrbs Productions<br>c/o COCENTER, Koppoldstr. 1<br>86551 Aichach<br>Deutschland<br>E-Mail: <a href="mailto:hello@boomanddefend.com">hello@boomanddefend.com</a></p>
+<p>Felix Werner<br>c/o COCENTER, Koppoldstr. 1<br>86551 Aichach<br>Deutschland<br>E-Mail: <a href="mailto:hello@boomanddefend.com">hello@boomanddefend.com</a><br>Telefon: <a href="tel:+4915679760786">+49 156 79760786</a></p>
 <h4>Was das Spiel speichert</h4>
 <p>Dein Spielstand (Sterne, Münzen, freigeschaltete Waffen, Trophäen, Bestwerte und Einstellungen) wird nur auf deinem Gerät im lokalen Speicher der App gespeichert. Er verlässt dein Handy nie und wird weder an uns noch an Dritte übertragen. Die Sicherung deines Handys (Android-Backup über dein Google-Konto oder iCloud-/Computer-Backup beim iPhone) kann ihn enthalten, damit er auf einem neuen Gerät zurückkommt; dafür sind Google bzw. Apple nach den Einstellungen deines Kontos verantwortlich.</p>
 <h4>Replay-Videos</h4>
 <p>Während du spielst, merkt sich das Spiel auf deinem Gerät, wo die Blöcke, Schüsse und Effekte des Spiels sind (nur das Spiel, keine Kamera, kein Mikrofon, nichts über dich), damit es auf Wunsch ein kurzes Video deines besten Einsturzes machen kann. Diese Daten bleiben im Arbeitsspeicher der App auf deinem Handy und werden verworfen, wenn du das Level verlässt; das Video entsteht auf deinem Handy und liegt in seinem temporären Speicher. Weitergegeben wird es nur, wenn du selbst auf SHARE REPLAY tippst und im Teilen-Menü deines Handys eine App auswählst; was diese App damit macht, liegt bei ihr. Wir erhalten das Video nie.</p>
-<p>Geteilte Ergebnisse und Replays aus der Tagesinsel, den Wochentürmen oder einem Kampagnen-Level enthalten einen Herausforderungs-Link zu boomanddefend.com/play. Der Link enthält nur, welche Insel es ist, und deine Punktzahl: keinen Namen, keine ID, nichts über dich oder dein Gerät. Wer ihn öffnet, spielt diese Insel in der Browser-Version des Spiels, die ihren Fortschritt nur in diesem Browser speichert.</p>
+<p>Geteilte Ergebnisse und Replays aus der Tagesinsel, den Wochentürmen oder einem Kampagnen-Level enthalten einen Herausforderungs-Link zur Browser-Version des Spiels auf unserer Website. Der Link enthält nur, welche Insel es ist, und deine Punktzahl: keinen Namen, keine ID, nichts über dich oder dein Gerät. Wer ihn öffnet, spielt diese Insel in der Browser-Version des Spiels, die ihren Fortschritt nur in diesem Browser speichert.</p>
 <h4>Freundescodes</h4>
 <p>Dein Freundescode ist eine Zufallszahl, die auf deinem Handy entsteht, wenn du die Freundescodes zum ersten Mal öffnest. Er sagt nichts über dich oder dein Gerät; das Aussehen deines Schiffs wird daraus berechnet. Das Spiel sendet ihn nirgendwohin: Er verlässt dein Handy nur, wenn du ihn selbst jemandem schickst. Codes, die du eingibst, bleiben nur auf deinem Gerät. „Reset progress“ löscht sie.</p>
 <h4>Was das Spiel nicht tut</h4>
 <ul>
 <li>Keine Konten, keine Anmeldung, keine persönlichen Angaben.</li>
 <li>Keine Werbung, keine Analyse, kein Tracking, keine Drittanbieter-SDKs, die Daten erheben.</li>
-<li>Keine eigenen Netzwerkzugriffe: Das Spiel läuft vollständig offline. Einzige Ausnahme (optional, iPhone): Game Center, siehe unten.</li>
+<li>Keine Netzwerkzugriffe: Das Spiel läuft vollständig offline.</li>
 <li>Kein Zugriff auf Standort, Kontakte, Kamera, Mikrofon oder Dateien.</li>
 <li>Keine In-App-Käufe.</li>
 <li>Keine Benachrichtigungen, außer du schaltest die tägliche Erinnerung ein: Sie wird auf deinem Handy geplant (kein Server, kein Push-Dienst) und in den Einstellungen wieder ausgeschaltet.</li>
 </ul>
-<h4>Game-Center-Bestenlisten (iPhone, optional)</h4>
-<p>Wenn du auf deinem iPhone bei Game Center angemeldet bist, sendet das Spiel deine Punkte (Endlos-Rekord, Tagespunkte, Kampagnensterne) an Apples Game Center, damit sie mit deinem Game-Center-Namen in den Bestenlisten erscheinen. Das stellt Apple nach seiner eigenen Datenschutzerklärung (apple.com/legal/privacy) und deinen Game-Center-Einstellungen bereit; wir sehen nur die öffentlichen Bestenlisten wie alle anderen. Ohne Game-Center-Anmeldung wird nichts gesendet.</p>
 <h4>Google Play und App Store</h4>
 <p>Beim Herunterladen verarbeitet Google (Play Store, policies.google.com/privacy) bzw. Apple (App Store, apple.com/legal/privacy) als Betreiber des Stores Daten nach seiner eigenen Datenschutzerklärung. Wir erhalten von dort nur anonyme, zusammengefasste Statistiken (zum Beispiel Installationszahlen und, wenn du der Weitergabe zugestimmt hast, Absturzberichte).</p>
-<h4>Diese Webseite</h4><p>Beim Aufruf dieser Seite verarbeitet der Hosting-Anbieter (GitHub Pages) technische Zugriffsdaten (etwa IP-Adresse und Zeitpunkt), um die Seite auszuliefern und abzusichern. Wir verwenden auf dieser Seite keine Cookies und keine Analyse, und sie lädt nichts von anderen Seiten nach.</p><h4>Kinder</h4>
+<p>Ab und zu bittet das Spiel den Store, sein eigenes Bewertungsfenster zu zeigen. Was du dort tust, erfährt das Spiel nicht. Wenn du das Spiel bewertest, sehen wir, was alle im Store sehen: deine Bewertung, deinen Text und den Namen, den du dort benutzt. Wir lesen das und antworten vielleicht, um das Spiel zu verbessern (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO).</p>
+<h4>Wenn du uns kontaktierst</h4>
+<p>Wenn du uns schreibst oder anrufst, verwenden wir deine Adresse oder Nummer und das, was du uns mitteilst, nur, um dir zu antworten (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Deine Nachricht läuft über unseren E-Mail- bzw. Telefonanbieter. Wir löschen sie, wenn das Anliegen erledigt ist, außer das Gesetz verlangt, dass wir sie aufbewahren.</p>
+<h4>Instagram und YouTube</h4>
+<p>Wir betreiben das Instagram-Profil @splittingorbs und den YouTube-Kanal SplittingOrbs, um das Spiel zu zeigen und mit Spielern zu sprechen (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Wenn du uns dort folgst, etwas likst, kommentierst oder uns schreibst, sehen wir das mit deinem Profilnamen. Außerdem erhalten wir zusammengefasste Statistiken, in denen niemand namentlich vorkommt. Die Plattformen verarbeiten deine Daten auch für eigene Zwecke: Meta Platforms Ireland Ltd. (privacycenter.instagram.com/policy) und Google Ireland Ltd. (policies.google.com/privacy). Für die Statistiken zu unserem Instagram-Profil sind Meta und wir gemeinsam verantwortlich; deine Rechte kannst du bei Meta oder bei uns geltend machen. Wir werben auf Instagram für das Spiel, geben Meta aber keine Daten über Spieler oder Besucher: Im Spiel und auf unserer Website steckt nichts von Meta.</p>
+<h4>Unsere Website</h4>
+<p>Unsere Website (baronbolt.com und boomanddefend.com) liegt bei GitHub Pages, einem Dienst der GitHub, Inc. in den USA. Beim Aufruf einer Seite verarbeitet GitHub technische Zugriffsdaten wie deine IP-Adresse, den Zeitpunkt und die aufgerufene Seite, um die Seite auszuliefern und abzusichern, und speichert die IP-Adresse aus Sicherheitsgründen. Wir können diese Aufzeichnungen nicht einsehen, und über die Speicherdauer entscheidet GitHub. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden und sicheren Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA gelangen; laut seiner Datenschutzerklärung (docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) nimmt GitHub am EU-U.S. Data Privacy Framework teil und verwendet die Standardvertragsklauseln der EU.</p>
+<p>Wir verwenden keine Cookies, keine Analyse und keine Werbe-Tracker, und unsere Seiten laden nichts von anderen Seiten nach. Die Browser-Version des Spiels speichert deinen Fortschritt im lokalen Speicher deines Browsers, weil sie ihn sich sonst nicht merken könnte (§ 25 Abs. 2 Nr. 2 TDDDG); du löschst ihn, indem du die Websitedaten in deinem Browser löschst. Unsere Links zu Google Play enthalten, zu welchem Beitrag oder welcher Seite sie gehören, damit wir zählen können, wie viele Leute darüber gekommen sind. Über dich steht darin nichts.</p><h4>Kinder</h4>
 <p>Das Spiel erhebt von niemandem Daten, auch nicht von Kindern.</p>
 <h4>Deine Rechte</h4>
 <p>Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Da das Spiel keine personenbezogenen Daten verarbeitet, liegen uns in der Regel keine Daten über dich vor; bei Fragen kannst du uns jederzeit kontaktieren.</p>
+<p><b>Widerspruchsrecht: Soweit wir uns auf ein berechtigtes Interesse stützen, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen. Eine E-Mail genügt.</b></p>
 <h4>Daten löschen</h4>
 <p>Im Spiel unter Einstellungen → Reset progress, über „Speicher leeren" in den Android-Einstellungen oder durch Deinstallieren der App (beim iPhone: App löschen).</p>
 <h4>Änderungen</h4>
 <p>Ändert sich diese Erklärung, wird die neue Fassung mit einem App-Update und auf dieser Seite veröffentlicht.</p>
-<p class="legal-updated">Stand: 30. Dezember 2026</p>
+<p class="legal-updated">Stand: 1. Januar 2027</p>
 
 </div></main>
-<footer class="bottom">© 2026 Felix Werner · SplittingOrbs Productions · <a href="privacy-policy.html">Privacy policy / Datenschutz</a> · <a href="impressum.html">Impressum</a> · <a href="mailto:hello@boomanddefend.com">hello@boomanddefend.com</a></footer>
+<footer class="bottom">© 2026 Felix Werner · SplittingOrbs Productions · <a href="privacy-policy.html">Privacy policy / Datenschutz</a> · <a href="impressum.html">Impressum</a> · <a href="licenses.html">Licences</a> · <a href="mailto:hello@boomanddefend.com">hello@boomanddefend.com</a></footer>
 </div>
 </body>
 </html>
